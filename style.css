@@ -1,0 +1,89 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Background */
+body {
+  height: 100vh;
+  width: 100%;
+  background: url("backgraound.jpg") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Slight dark overlay for contrast */
+}
+
+/* Profile Card */
+.profile-card {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  backdrop-filter: none; /* Blur removed */
+  color: white;
+}
+
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+}
+
+.name {
+  font-size: 2em;
+  margin-top: 15px;
+}
+
+.subtitle {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+}
+
+/* Links */
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.icon img {
+  width: 50px;
+  height: 50px;
+  transition: transform 0.3s ease;
+}
+
+.icon img:hover {
+  transform: scale(1.1);
+}
+
+.binary-background {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: black;
+  overflow: hidden;
+  font-family: monospace;
+  font-size: 14px; /* Daha küçük yazı */
+  color: #00cc00; /* Parlaklığı biraz kısılmış yeşil */
+  opacity: 0.8; /* Hafif şeffaflık, daha yumuşak görünüm */
+  white-space: pre;
+  z-index: 1;
+  line-height: 14px; /* Satırlar sıkı olsun */
+}
+

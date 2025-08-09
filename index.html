@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile Links</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Pixel font -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    /* Siyah giriş ekranı ve yazı */
+    #intro-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 2s ease;
+      overflow: hidden;
+    }
+    #intro-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Pikselli WELCOME yazısı */
+    .welcome-text {
+      position: relative;
+      z-index: 3;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 2rem;
+      color: #00ff00;
+      text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+    }
+
+    /* Müziği Başlat butonu */
+    #play-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #1db954;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: background-color 0.3s ease;
+      z-index: 10000; /* intro-overlay'den yüksek */
+      display: none; /* Başta gizli olacak */
+    }
+    #play-button:hover {
+      background-color: #17a44d;
+    }
+
+    /* Profil kart ve arka plan stiliniz */
+    body {
+      height: 100vh;
+      width: 100%;
+      background: url("backgraound.jpg") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+
+    .bg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 0;
+    }
+
+    .profile-card {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      color: white;
+      backdrop-filter: none;
+      width: 320px;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+    }
+
+    .name {
+      font-size: 2em;
+      margin-top: 15px;
+    }
+
+    .subtitle {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .icon img {
+      width: 50px;
+      height: 50px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .icon img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Üç nokta butonu profil kartın üst sağ köşesinde */
+    #more-button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: transparent;
+      border: none;
+      font-size: 2rem;
+      color: rgba(11, 11, 11, 0.982);
+      cursor: pointer;
+      user-select: none;
+      z-index: 20;
+      font-weight: bold;
+      line-height: 1;
+    }
+    #more-button:hover {
+      color: #00ff00;
+    }
+
+    /* Açılan panel */
+    #info-panel {
+      position: fixed;
+      top: 60px;
+      right: 40px;
+      width: 320px;
+      background: rgb(63, 63, 63);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 10001;
+      padding: 20px;
+      color: black;
+      font-family: Arial, sans-serif;
+    }
+
+    #info-panel .header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    #info-panel .header img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00ff00;
+    }
+
+    #info-panel .header .nick {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #00ff00;
+    }
+
+    #info-panel .section {
+      margin-top: 15px;
+    }
+
+    #info-panel .section h3 {
+      margin-bottom: 5px;
+      font-size: 1.1em;
+      font-weight: bold;
+      border-bottom: 1px solid #00ff00;
+      padding-bottom: 3px;
+      color: hsl(120, 100%, 52%);
+    }
+
+    #info-panel .section p {
+      font-size: 0.95em;
+      line-height: 1.3;
+      color: #00ff00;
+      white-space: pre-line;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Siyah giriş ekranı -->
+  <div id="intro-overlay">
+    <div class="welcome-text">WELCOME</div>
+  </div>
+
+  <div class="bg-overlay"></div>
+
+  <audio id="bg-audio" src="chill.mp3" loop></audio>
+
+  <main class="center">
+    <div class="profile-card">
+      <!-- Üç nokta butonu -->
+      <button id="more-button" aria-label="Open profile info panel">…</button>
+
+      <img class="profile-pic" src="Kedi profili.jpg" alt="Profile picture" />
+      <h1 class="name">Shiren</h1>
+      <p class="subtitle">Yokoso Watashi No sekai</p>
+
+      <div class="links">
+        <a class="icon" id="discord-link" href="https://discord.com/users/785509430112157697" target="_blank" rel="noopener">
+          <img src="icons/Discord-logo.svg" alt="Discord" />
+        </a>
+
+        <a class="icon" id="steam-link" href="https://steamcommunity.com/profiles/76561199734827925/" target="_blank" rel="noopener">
+          <img src="icons/Steam-logo.svg" alt="Steam" />
+        </a>
+
+        <a class="icon" id="roblox-link" href="https://www.roblox.com/users/259219208/profile" target="_blank" rel="noopener">
+          <img src="icons/Roblox-Logo.svg" alt="Roblox" />
+        </a>
+
+        <a class="icon" id="spotify-link" href="https://open.spotify.com/user/4sfeivamchq5kt2bp458x1w16" target="_blank" rel="noopener">
+          <img src="icons/indir-_3_.svg" alt="Spotify" />
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Açılan bilgi paneli -->
+  <div id="info-panel" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="header">
+      <img src="Kedi profili.jpg" alt="Profile picture" />
+      <div class="nick" id="info-title">Shiren</div>
+    </div>
+
+    <div class="section">
+      <h3>İnfo  </h3>
+      <p>
+        The Lord Of the Holy Britannian Empire have a good friends.
+      </p>
+    </div>
+
+    <div class="section">
+      <h3>Hobbies & Phobias</h3>
+      <p>
+        Hobbies: Gaming, Anime, Coding, Music<br />
+        Phobias: Heights, Loud noises,Bugs
+      </p>
+    </div>
+  </div>
+
+  <button id="play-button">Müziği Başlat</button>
+
+  <script>
+    // Binary efekt (Canvas ile)
+    const introOverlay = document.getElementById('intro-overlay');
+    const canvas = document.createElement('canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    canvas.style.position = "absolute";
+    canvas.style.top = "0";
+    canvas.style.left = "0";
+    canvas.style.zIndex = "2"; // welcome-text altında kalacak
+    introOverlay.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    const fontSize = 14;
+    const columns = Math.floor(canvas.width / fontSize);
+    const drops = Array(columns).fill(1);
+    const characters = "01";
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#00cc00";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const char = characters.charAt(Math.floor(Math.random() * characters.length));
+        ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    const matrixInterval = setInterval(drawMatrix, 50);
+
+    // 4 saniye sonra yavaşça saydamlaşma
+    setTimeout(() => {
+      introOverlay.style.transition = "opacity 2s ease";
+      introOverlay.style.opacity = "0";
+      setTimeout(() => {
+        introOverlay.style.display = "none";
+        clearInterval(matrixInterval);
+        // Müziği başlat ve play-button'u göster
+        const bgAudio = document.getElementById('bg-audio');
+        bgAudio.volume = 0.5;
+        bgAudio.play().catch(() => {
+          // Eğer otomatik oynatma engellenirse butonu göster
+          document.getElementById('play-button').style.display = "block";
+        });
+      }, 2000);
+    }, 4000);
+
+    // Müzik başlat butonu
+    document.getElementById('play-button').addEventListener('click', () => {
+      const bgAudio = document.getElementById('bg-audio');
+      bgAudio.volume = 0.5;
+      bgAudio.play();
+      // Butonu gizle
+      document.getElementById('play-button').style.display = "none";
+    });
+
+    // "..." butonuna tıklayınca panel açıp kapatma
+    const moreButton = document.getElementById('more-button');
+    const infoPanel = document.getElementById('info-panel');
+
+    moreButton.addEventListener('click', () => {
+      if (infoPanel.style.display === "block") {
+        infoPanel.style.display = "none";
+      } else {
+        infoPanel.style.display = "block";
+      }
+    });
+
+    // Panel dışına tıklanınca paneli kapat (kullanıcı dostu)
+    document.addEventListener('click', (e) => {
+      if (!infoPanel.contains(e.target) && !moreButton.contains(e.target)) {
+        infoPanel.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
+
